@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bridge
+  namespace: starfleet-167-010-02-01
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: bridge
+  template:
+    metadata:
+      labels:
+        app: bridge
+    spec:
+      containers:
+      - name: web
+        image: docker.io/library/nginx:1.30.8-alpine
+        ports:
+        - containerPort: 80

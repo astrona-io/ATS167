@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats167-010-04
+course_id: ATS167
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Health Checks And Resources
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats167-010-04-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a readiness probe from a liveness probe.
+  source_readings:
+  - sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  prompt: A Pod shows `READY 0/1`, `STATUS Running` and `RESTARTS 0`, and its events say `Readiness probe failed`. What does Kubernetes do?
+  options:
+  - id: a
+    text: It restarts the container after three failures.
+    explanation: Only a failing liveness probe restarts the container.
+  - id: b
+    text: It sends the Pod no traffic from Services until the probe passes.
+    explanation: Correct. The container keeps running.
+  - id: c
+    text: It deletes the Pod and creates a new one.
+    explanation: Probes never delete Pods.
+  - id: d
+    text: It moves the Pod to another node.
+    explanation: Pods are not moved; the readiness result only affects traffic.
+  correct_option: b
+  explanation: 'Readiness failing: no traffic, no restart. Liveness failing: restart.'
+- id: ats167-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a failing liveness probe does.
+  source_readings:
+  - sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  prompt: A liveness probe points at a port where nothing listens. What do you see after a few minutes?
+  options:
+  - id: a
+    text: '`READY 0/1` and `RESTARTS 0`'
+    explanation: That is a failing readiness probe.
+  - id: b
+    text: The Pod stays `Pending`.
+    explanation: The Pod is scheduled and runs; the probe acts later.
+  - id: c
+    text: '`RESTARTS` grows, and the events say `failed liveness probe, will be restarted`.'
+    explanation: Correct.
+  - id: d
+    text: The Deployment rolls back.
+    explanation: A probe never rolls back a Deployment.
+  correct_option: c
+  explanation: After failureThreshold failures in a row, the kubelet kills and restarts the container.
+- id: ats167-010-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the timing fields of a probe.
+  source_readings:
+  - sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  prompt: 'A probe has `periodSeconds: 10` and the default `failureThreshold`. How long, at least, can the application fail before the probe counts as failed?'
+  options:
+  - id: a
+    text: 'About 30 seconds: three checks, 10 seconds apart.'
+    explanation: Correct. The default failureThreshold is 3.
+  - id: b
+    text: 10 seconds
+    explanation: One failed check is not enough by default.
+  - id: c
+    text: 1 second
+    explanation: That is the default timeout of one check.
+  - id: d
+    text: It never fails without `initialDelaySeconds`.
+    explanation: initialDelaySeconds only delays the first check.
+  correct_option: a
+  explanation: periodSeconds sets the interval, failureThreshold the number of failures in a row.
+- id: ats167-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what requests and limits do.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: Which part uses the requests of a container?
+  options:
+  - id: a
+    text: The container runtime, to slow the container down.
+    explanation: Throttling comes from the CPU limit.
+  - id: b
+    text: The kubelet, to kill the container.
+    explanation: The kernel kills a container over its memory limit.
+  - id: c
+    text: The API server, to reject the Pod.
+    explanation: The API server accepts it; it may stay Pending.
+  - id: d
+    text: The scheduler, to pick a node with enough room.
+    explanation: Correct.
+  correct_option: d
+  explanation: Requests drive scheduling; limits are enforced on the node.
+- id: ats167-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read an OOMKilled container.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: 'A container shows `Reason: OOMKilled` and `Exit Code: 137`. What happened?'
+  options:
+  - id: a
+    text: It used more memory than its memory limit and was killed.
+    explanation: Correct. 137 is 128 plus signal 9, SIGKILL.
+  - id: b
+    text: It used more CPU than its CPU limit.
+    explanation: Over the CPU limit, a container is only throttled.
+  - id: c
+    text: The node ran out of disk.
+    explanation: That causes evictions, not OOMKilled.
+  - id: d
+    text: Its liveness probe failed.
+    explanation: Liveness failures show a Killing event, not OOMKilled.
+  correct_option: a
+  explanation: Memory cannot be taken back, so going over the limit ends the container.
+- id: ats167-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the QoS class of a Pod.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: 'One container has requests `cpu: 100m`, `memory: 64Mi` and limits `cpu: 250m`, `memory: 128Mi`. Which QoS class does the Pod get?'
+  options:
+  - id: a
+    text: Guaranteed
+    explanation: Guaranteed needs requests equal to limits.
+  - id: b
+    text: BestEffort
+    explanation: BestEffort has no requests or limits at all.
+  - id: c
+    text: Burstable
+    explanation: Correct. It has requests and limits, but they differ.
+  - id: d
+    text: Critical
+    explanation: There is no such QoS class.
+  correct_option: c
+  explanation: The three QoS classes are Guaranteed, Burstable and BestEffort.
+- id: ats167-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find the cause of CrashLoopBackOff.
+  source_readings:
+  - sections/section-010/module-40/course-030-crashloopbackoff.md
+  prompt: A Pod of a Deployment is in `CrashLoopBackOff`. Which two commands show the cause best?
+  options:
+  - id: a
+    text: '`kubectl get nodes` and `kubectl top pods`'
+    explanation: They show node state and usage, not why the container stops.
+  - id: b
+    text: '`kubectl delete pod` and `kubectl get pods`'
+    explanation: The new Pod crashes the same way.
+  - id: c
+    text: '`kubectl rollout history` and `kubectl rollout undo`'
+    explanation: An undo may help later, but first find the cause.
+  - id: d
+    text: '`kubectl describe pod` and `kubectl logs`'
+    explanation: Correct. Describe shows the reason and exit code, logs show the program's message.
+  correct_option: d
+  explanation: Read the last state and exit code, then the logs, then fix the template.
+- id: ats167-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a StatefulSet gives each Pod.
+  source_readings:
+  - sections/section-010/module-40/course-040-a-first-look-at-statefulsets.md
+  prompt: A StatefulSet `vault` has two replicas and a volume claim template `data`. You delete `vault-0`. What comes back?
+  options:
+  - id: a
+    text: A Pod with a new random name and a new empty volume.
+    explanation: That is closer to a Deployment.
+  - id: b
+    text: A Pod named `vault-0` that uses the same claim `data-vault-0`.
+    explanation: Correct.
+  - id: c
+    text: Nothing, until you scale the StatefulSet.
+    explanation: The StatefulSet controller replaces it at once.
+  - id: d
+    text: A Pod named `vault-2`.
+    explanation: The name stays the same.
+  correct_option: b
+  explanation: A StatefulSet keeps a stable name and its own PersistentVolumeClaim for each Pod.

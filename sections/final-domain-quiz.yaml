@@ -1,0 +1,564 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats167-final
+course_id: ATS167
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats167-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Define a Pod.
+  source_readings:
+  - sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  prompt: What is a Pod in Kubernetes?
+  options:
+  - id: a
+    text: A node that runs containers.
+    explanation: A node is a machine; Pods run on nodes.
+  - id: b
+    text: One container image.
+    explanation: An image is the template; a Pod runs containers from images.
+  - id: c
+    text: A group of one or more containers that share a network namespace and are scheduled together.
+    explanation: Correct.
+  - id: d
+    text: A namespace for objects.
+    explanation: A namespace groups objects; a Pod is one object.
+  correct_option: c
+  explanation: The Pod is the smallest unit Kubernetes schedules.
+- id: ats167-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain where the containers of a Pod run.
+  source_readings:
+  - sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  prompt: A Pod has two containers. Where do they run?
+  options:
+  - id: a
+    text: Always on the same node.
+    explanation: Correct. A Pod is placed on one node as a whole.
+  - id: b
+    text: Each on its own node.
+    explanation: A Pod is never split across nodes.
+  - id: c
+    text: On the control plane node.
+    explanation: Pods usually run on worker nodes.
+  - id: d
+    text: Wherever the scheduler finds room for each one.
+    explanation: The scheduler places the whole Pod.
+  correct_option: a
+  explanation: All containers of a Pod share one node, one IP address and its volumes.
+- id: ats167-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the Pod phases.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  prompt: 'A Pod with `restartPolicy: Never` ran a command that exited with code 0. Which phase does it show?'
+  options:
+  - id: a
+    text: Running
+    explanation: Its only container has stopped.
+  - id: b
+    text: Pending
+    explanation: Pending is before the containers start.
+  - id: c
+    text: Failed
+    explanation: Exit code 0 is success.
+  - id: d
+    text: Succeeded
+    explanation: Correct. All containers ended with success and will not restart.
+  correct_option: d
+  explanation: The phases are Pending, Running, Succeeded, Failed and Unknown.
+- id: ats167-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find why a Pod stays Pending.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  prompt: Where do you look first when a Pod stays `Pending`?
+  options:
+  - id: a
+    text: '`kubectl logs`'
+    explanation: A Pending Pod has not started a container, so there are no logs.
+  - id: b
+    text: The events in `kubectl describe pod`
+    explanation: Correct. A `FailedScheduling` event says why no node fits.
+  - id: c
+    text: '`kubectl rollout history`'
+    explanation: That lists Deployment revisions.
+  - id: d
+    text: The container image
+    explanation: The image matters only after the Pod is placed.
+  correct_option: b
+  explanation: 'FailedScheduling events name the reason: resources, taints or node selectors.'
+- id: ats167-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how containers of one Pod talk to each other.
+  source_readings:
+  - sections/section-010/module-10/course-030-multi-container-pods.md
+  prompt: Container `web` listens on port 80. How does a second container in the same Pod reach it?
+  options:
+  - id: a
+    text: Through a Service only.
+    explanation: A Service is not needed inside one Pod.
+  - id: b
+    text: By the name `web`.
+    explanation: Container names are not DNS names.
+  - id: c
+    text: At `localhost:80`.
+    explanation: Correct. Containers of a Pod share one network namespace.
+  - id: d
+    text: They cannot talk to each other.
+    explanation: They share the network and can share volumes.
+  correct_option: c
+  explanation: Containers in one Pod share the IP address and talk over localhost.
+- id: ats167-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of one container.
+  source_readings:
+  - sections/section-010/module-10/course-030-multi-container-pods.md
+  prompt: Which command shows the logs of the container `sidecar` in the Pod `shuttle`?
+  options:
+  - id: a
+    text: '`kubectl logs shuttle -c sidecar`'
+    explanation: Correct.
+  - id: b
+    text: '`kubectl logs sidecar`'
+    explanation: That looks for a Pod named sidecar.
+  - id: c
+    text: '`kubectl describe shuttle sidecar`'
+    explanation: describe shows status and events, not logs.
+  - id: d
+    text: '`kubectl exec shuttle logs`'
+    explanation: That runs a command called logs.
+  correct_option: a
+  explanation: With more than one container, name the container with `-c`.
+- id: ats167-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a Deployment uses a ReplicaSet.
+  source_readings:
+  - sections/section-010/module-20/course-010-scaling-and-replicasets.md
+  prompt: Which object creates the Pods of a Deployment?
+  options:
+  - id: a
+    text: The Deployment itself
+    explanation: The Deployment manages ReplicaSets, not Pods directly.
+  - id: b
+    text: The kubelet
+    explanation: The kubelet runs Pods that already exist.
+  - id: c
+    text: The scheduler
+    explanation: The scheduler only picks a node.
+  - id: d
+    text: A ReplicaSet owned by the Deployment
+    explanation: Correct.
+  correct_option: d
+  explanation: Deployment, then ReplicaSet, then Pods.
+- id: ats167-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a scale from a rollout.
+  source_readings:
+  - sections/section-010/module-20/course-010-scaling-and-replicasets.md
+  prompt: You run `kubectl scale deployment bridge --replicas=5`. What happens?
+  options:
+  - id: a
+    text: A new ReplicaSet is created.
+    explanation: Scaling does not change the Pod template.
+  - id: b
+    text: The current ReplicaSet gets more Pods; no new revision appears.
+    explanation: Correct.
+  - id: c
+    text: All Pods are replaced.
+    explanation: Only new Pods are added.
+  - id: d
+    text: The Deployment rolls back.
+    explanation: Scaling never rolls back.
+  correct_option: b
+  explanation: Only a change of the Pod template starts a rollout.
+- id: ats167-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain maxSurge and maxUnavailable.
+  source_readings:
+  - sections/section-010/module-20/course-020-rolling-updates.md
+  prompt: 'A Deployment has 4 replicas, `maxSurge: 1` and `maxUnavailable: 0`. How many Pods can exist during a rolling update, at most?'
+  options:
+  - id: a
+    text: '4'
+    explanation: maxSurge allows one extra.
+  - id: b
+    text: '3'
+    explanation: maxUnavailable 0 keeps at least 4 available.
+  - id: c
+    text: '5'
+    explanation: Correct. 4 plus a surge of 1.
+  - id: d
+    text: '8'
+    explanation: Only one extra Pod is allowed.
+  correct_option: c
+  explanation: maxSurge caps the extra Pods; maxUnavailable caps the missing ready Pods.
+- id: ats167-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Follow a rollout.
+  source_readings:
+  - sections/section-010/module-20/course-020-rolling-updates.md
+  prompt: Which command waits until a Deployment rollout has finished?
+  options:
+  - id: a
+    text: '`kubectl rollout status deployment/bridge`'
+    explanation: Correct.
+  - id: b
+    text: '`kubectl get deployment bridge`'
+    explanation: It prints the state once and returns.
+  - id: c
+    text: '`kubectl rollout history deployment/bridge`'
+    explanation: It lists revisions.
+  - id: d
+    text: '`kubectl rollout pause deployment/bridge`'
+    explanation: It pauses the rollout.
+  correct_option: a
+  explanation: rollout status returns when the new ReplicaSet is fully ready.
+- id: ats167-final-q11
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Roll back a Deployment.
+  source_readings:
+  - sections/section-010/module-20/course-030-rollout-history-and-rollback.md
+  prompt: A new image breaks the application. Which command returns to the previous template?
+  options:
+  - id: a
+    text: '`kubectl delete replicaset <new>`'
+    explanation: The Deployment creates it again.
+  - id: b
+    text: '`kubectl rollout restart deployment/bridge`'
+    explanation: That restarts Pods with the current template.
+  - id: c
+    text: '`kubectl scale deployment bridge --replicas=0`'
+    explanation: That stops the application.
+  - id: d
+    text: '`kubectl rollout undo deployment/bridge`'
+    explanation: Correct.
+  correct_option: d
+  explanation: rollout undo scales the old ReplicaSet back up and records a new revision.
+- id: ats167-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the rollout history.
+  source_readings:
+  - sections/section-010/module-20/course-030-rollout-history-and-rollback.md
+  prompt: After a rollout to revision 2 and a `rollout undo`, which revision is current?
+  options:
+  - id: a
+    text: '1'
+    explanation: The template of revision 1 comes back as a new revision.
+  - id: b
+    text: '3'
+    explanation: Correct.
+  - id: c
+    text: '2'
+    explanation: Revision 2 is the template you left.
+  - id: d
+    text: '0'
+    explanation: Revision numbers start at 1.
+  correct_option: b
+  explanation: An undo moves the old template to the next revision number.
+- id: ats167-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pick the workload object for a task.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  - sections/section-010/module-30/course-030-daemonsets.md
+  prompt: A log collector must run once on every node, also on nodes added later. Which object fits?
+  options:
+  - id: a
+    text: Job
+    explanation: A Job runs to completion.
+  - id: b
+    text: Deployment with one replica per node
+    explanation: A Deployment does not follow the node count.
+  - id: c
+    text: DaemonSet
+    explanation: Correct.
+  - id: d
+    text: CronJob
+    explanation: A CronJob runs on a schedule.
+  correct_option: c
+  explanation: A DaemonSet runs one Pod on each matching node.
+- id: ats167-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain when a Job is complete.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  prompt: 'When does a Job with `completions: 1` count as complete?'
+  options:
+  - id: a
+    text: When its Pod has started.
+    explanation: Starting is not finishing.
+  - id: b
+    text: After `activeDeadlineSeconds` has passed.
+    explanation: That limit marks a Job as failed.
+  - id: c
+    text: When the CronJob says so.
+    explanation: A Job does not need a CronJob.
+  - id: d
+    text: When one Pod has exited with code 0.
+    explanation: Correct.
+  correct_option: d
+  explanation: A Job counts Pods that end with success.
+- id: ats167-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a cron schedule.
+  source_readings:
+  - sections/section-010/module-30/course-020-cronjobs.md
+  prompt: What does the schedule `*/15 * * * *` mean?
+  options:
+  - id: a
+    text: Every 15 minutes
+    explanation: Correct.
+  - id: b
+    text: At 15:00 every day
+    explanation: That would be `0 15 * * *`.
+  - id: c
+    text: On the 15th day of each month
+    explanation: That would be `0 0 15 * *`.
+  - id: d
+    text: Every 15 hours
+    explanation: The first field is the minute.
+  correct_option: a
+  explanation: 'Fields: minute, hour, day of month, month, day of week.'
+- id: ats167-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a CronJob creates.
+  source_readings:
+  - sections/section-010/module-30/course-020-cronjobs.md
+  prompt: What does a CronJob create at each scheduled time?
+  options:
+  - id: a
+    text: A Pod, directly
+    explanation: It creates a Job, which creates the Pod.
+  - id: b
+    text: A Job, from its `jobTemplate`
+    explanation: Correct.
+  - id: c
+    text: A Deployment
+    explanation: A CronJob creates Jobs.
+  - id: d
+    text: A new revision of itself
+    explanation: CronJobs have no revisions.
+  correct_option: b
+  explanation: CronJob, then Job, then Pod.
+- id: ats167-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a DaemonSet chooses nodes.
+  source_readings:
+  - sections/section-010/module-30/course-030-daemonsets.md
+  prompt: What lets a DaemonSet Pod run on the tainted control plane node?
+  options:
+  - id: a
+    text: More replicas
+    explanation: A DaemonSet has no replicas field.
+  - id: b
+    text: A larger memory request
+    explanation: Requests do not lift taints.
+  - id: c
+    text: A matching toleration in the Pod template
+    explanation: Correct.
+  - id: d
+    text: Deleting the DaemonSet
+    explanation: Then no Pods run at all.
+  correct_option: c
+  explanation: Taints keep Pods off a node unless they tolerate the taint.
+- id: ats167-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a readiness probe from a liveness probe.
+  source_readings:
+  - sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  prompt: An application needs a minute to load its data and must get no traffic before that. Which probe fits?
+  options:
+  - id: a
+    text: A liveness probe
+    explanation: It would restart the container if it fails while loading.
+  - id: b
+    text: No probe; the kubelet knows when it is ready.
+    explanation: The kubelet only knows the process runs.
+  - id: c
+    text: A memory limit
+    explanation: Limits do not control traffic.
+  - id: d
+    text: A readiness probe
+    explanation: Correct. Until it passes, Services send no requests.
+  correct_option: d
+  explanation: Readiness gates traffic; liveness restarts.
+- id: ats167-final-q19
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the kinds of probe checks.
+  source_readings:
+  - sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  prompt: Which of these is not a way a probe checks a container?
+  options:
+  - id: a
+    text: '`httpGet`'
+    explanation: An HTTP request to the container.
+  - id: b
+    text: '`tcpSocket`'
+    explanation: A TCP connection to a port.
+  - id: c
+    text: '`exec`'
+    explanation: A command run in the container.
+  - id: d
+    text: '`kubectlLogs`'
+    explanation: Correct. No such probe exists.
+  correct_option: d
+  explanation: Probes use httpGet, tcpSocket or exec.
+- id: ats167-final-q20
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain CPU and memory limits.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: A container tries to use more CPU than its CPU limit. What happens?
+  options:
+  - id: a
+    text: It is throttled and keeps running.
+    explanation: Correct.
+  - id: b
+    text: It is killed with OOMKilled.
+    explanation: That happens over the memory limit.
+  - id: c
+    text: The Pod is moved to another node.
+    explanation: Pods are not moved.
+  - id: d
+    text: The Pod becomes Pending.
+    explanation: It is already running.
+  correct_option: a
+  explanation: CPU throttles, memory kills.
+- id: ats167-final-q21
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a scheduling failure.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: 'A Pod stays `Pending` with `0/2 nodes are available: 1 Insufficient cpu, 1 node(s) had untolerated taint(s)`. What helps?'
+  options:
+  - id: a
+    text: Raise the CPU limit.
+    explanation: The limit does not affect scheduling here; the request does.
+  - id: b
+    text: Lower the CPU request so it fits on the worker.
+    explanation: Correct.
+  - id: c
+    text: Add a liveness probe.
+    explanation: Probes act only after the container starts.
+  - id: d
+    text: Delete the Pod and create it again.
+    explanation: It still asks for too much.
+  correct_option: b
+  explanation: The scheduler only places a Pod where its requests fit.
+- id: ats167-final-q22
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the QoS class of a Pod.
+  source_readings:
+  - sections/section-010/module-40/course-020-requests-and-limits.md
+  prompt: Which Pod is evicted first when a node runs out of memory?
+  options:
+  - id: a
+    text: A Guaranteed Pod
+    explanation: Guaranteed Pods are evicted last.
+  - id: b
+    text: A Burstable Pod
+    explanation: Burstable Pods come in between.
+  - id: c
+    text: A BestEffort Pod with no requests or limits
+    explanation: Correct.
+  - id: d
+    text: A Pod with a readiness probe
+    explanation: Probes do not change the QoS class.
+  correct_option: c
+  explanation: BestEffort first, Burstable next, Guaranteed last.
+- id: ats167-final-q23
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain CrashLoopBackOff.
+  source_readings:
+  - sections/section-010/module-40/course-030-crashloopbackoff.md
+  prompt: What does `CrashLoopBackOff` mean?
+  options:
+  - id: a
+    text: The image cannot be pulled.
+    explanation: That is ImagePullBackOff.
+  - id: b
+    text: No node has room for the Pod.
+    explanation: That leaves the Pod Pending.
+  - id: c
+    text: The container keeps stopping, and the kubelet waits longer before each restart.
+    explanation: Correct.
+  - id: d
+    text: The Deployment is rolling back.
+    explanation: Rollbacks are not shown as a Pod status.
+  correct_option: c
+  explanation: The real error is in the last state, the exit code and the logs.
+- id: ats167-final-q24
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Fix a crashing Deployment.
+  source_readings:
+  - sections/section-010/module-40/course-030-crashloopbackoff.md
+  prompt: The logs of a crashing Deployment Pod show a wrong command. How do you fix it for good?
+  options:
+  - id: a
+    text: Delete the Pod.
+    explanation: The new Pod uses the same broken template.
+  - id: b
+    text: Run `kubectl exec` and start the program by hand.
+    explanation: A crashing container cannot be fixed from inside.
+  - id: c
+    text: Increase the restart count.
+    explanation: There is no such setting.
+  - id: d
+    text: Change the command in the Deployment's Pod template and apply it.
+    explanation: Correct. A rollout creates Pods with the fixed template.
+  correct_option: d
+  explanation: Fix the template, not the Pod.
+- id: ats167-final-q25
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what a StatefulSet gives each Pod.
+  source_readings:
+  - sections/section-010/module-40/course-040-a-first-look-at-statefulsets.md
+  prompt: What happens to the PersistentVolumeClaims of a StatefulSet when you delete the StatefulSet?
+  options:
+  - id: a
+    text: They stay until you delete them.
+    explanation: Correct. No data is lost by accident.
+  - id: b
+    text: They are deleted with it.
+    explanation: The claims are kept.
+  - id: c
+    text: They move to a Deployment.
+    explanation: Claims are not moved between objects.
+  - id: d
+    text: They are emptied but kept.
+    explanation: The data stays as it was.
+  correct_option: a
+  explanation: Delete the claims yourself when you no longer need the data.

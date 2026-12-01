@@ -1,0 +1,193 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats167-010-03
+course_id: ATS167
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Jobs, CronJobs And DaemonSets
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats167-010-03-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Pick the workload object for a task.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  - sections/section-010/module-30/course-030-daemonsets.md
+  prompt: A database migration must run once and stop when it has finished. Which object fits?
+  options:
+  - id: a
+    text: Deployment
+    explanation: A Deployment restarts a Pod that exits, so the migration would run again and again.
+  - id: b
+    text: DaemonSet
+    explanation: A DaemonSet runs one Pod on every node and keeps it running.
+  - id: c
+    text: Job
+    explanation: Correct. A Job runs Pods until they complete with success, then stops.
+  - id: d
+    text: 'A bare Pod with `restartPolicy: Always`'
+    explanation: Always restarts the container after it exits.
+  correct_option: c
+  explanation: Run-to-completion work belongs in a Job; always-on work in a Deployment; per-node agents in a DaemonSet.
+- id: ats167-010-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read completions and parallelism.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  prompt: 'A Job has `completions: 3` and `parallelism: 2`. What happens?'
+  options:
+  - id: a
+    text: Two Pods run at a time until three Pods have succeeded.
+    explanation: Correct.
+  - id: b
+    text: Three Pods run at a time, twice.
+    explanation: parallelism caps how many run at once, and completions counts successes.
+  - id: c
+    text: Two Pods run, and the Job is done when both succeed.
+    explanation: The Job needs three successes.
+  - id: d
+    text: Six Pods run in total.
+    explanation: Only as many as needed to reach three successes, plus any retries.
+  correct_option: a
+  explanation: '`completions` is the number of successful Pods needed; `parallelism` is how many may run at once.'
+- id: ats167-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain backoffLimit.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  prompt: 'A Job with `backoffLimit: 1` and `restartPolicy: Never` runs a command that always fails. What does `kubectl get job` show at the end?'
+  options:
+  - id: a
+    text: '`Running`, forever.'
+    explanation: The Job gives up after the backoff limit.
+  - id: b
+    text: '`Complete`, because the Pods finished.'
+    explanation: Pods that exit with an error do not count as completions.
+  - id: c
+    text: Nothing; the Job is deleted.
+    explanation: A failed Job stays until you delete it.
+  - id: d
+    text: '`Failed` after two Pods with the status `Error`.'
+    explanation: Correct. One failure plus one retry, then `BackoffLimitExceeded`.
+  correct_option: d
+  explanation: After more failures than `backoffLimit` allows, the Job is marked Failed with the reason BackoffLimitExceeded.
+- id: ats167-010-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose a restart policy for a Job.
+  source_readings:
+  - sections/section-010/module-30/course-010-jobs.md
+  prompt: Which `restartPolicy` does the API server reject in a Job's Pod template?
+  options:
+  - id: a
+    text: '`Never`'
+    explanation: 'Never is allowed: the Job creates a new Pod for each retry.'
+  - id: b
+    text: '`Always`'
+    explanation: Correct. A container that is always restarted could never complete.
+  - id: c
+    text: '`OnFailure`'
+    explanation: 'OnFailure is allowed: the kubelet restarts the failed container in the same Pod.'
+  - id: d
+    text: All of them are accepted.
+    explanation: One of them is rejected.
+  correct_option: b
+  explanation: A Job needs `Never` or `OnFailure`.
+- id: ats167-010-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read a cron schedule.
+  source_readings:
+  - sections/section-010/module-30/course-020-cronjobs.md
+  prompt: Which schedule runs a CronJob every day at 02:00?
+  options:
+  - id: a
+    text: '`2 * * * *`'
+    explanation: That runs at minute 2 of every hour.
+  - id: b
+    text: '`*/2 * * * *`'
+    explanation: That runs every two minutes.
+  - id: c
+    text: '`0 2 * * *`'
+    explanation: Correct. Minute 0, hour 2, every day.
+  - id: d
+    text: '`0 0 2 * *`'
+    explanation: That runs at midnight on the second day of each month.
+  correct_option: c
+  explanation: The five fields are minute, hour, day of month, month and day of week.
+- id: ats167-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check the runs of a CronJob.
+  source_readings:
+  - sections/section-010/module-30/course-020-cronjobs.md
+  prompt: A CronJob `beacon` runs every minute. How do you see its recent runs and their result?
+  options:
+  - id: a
+    text: '`kubectl -n starfleet logs cronjob/beacon`'
+    explanation: A CronJob has no logs of its own; its Jobs' Pods do.
+  - id: b
+    text: '`kubectl -n starfleet get jobs`, then `kubectl logs job/<name>`'
+    explanation: Correct. Each run is a Job with its own Pods and logs.
+  - id: c
+    text: '`kubectl -n starfleet rollout history cronjob/beacon`'
+    explanation: CronJobs have no rollout history.
+  - id: d
+    text: '`kubectl -n starfleet get daemonsets`'
+    explanation: A CronJob creates Jobs, not DaemonSets.
+  correct_option: b
+  explanation: Each scheduled run is a Job named after the CronJob plus the scheduled minute.
+- id: ats167-010-03-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Run or pause a CronJob.
+  source_readings:
+  - sections/section-010/module-30/course-020-cronjobs.md
+  prompt: You want to test a CronJob now without changing its schedule. Which command does that?
+  options:
+  - id: a
+    text: '`kubectl -n starfleet create job test-run --from=cronjob/beacon`'
+    explanation: Correct. It creates a Job from the CronJob's template.
+  - id: b
+    text: '`kubectl -n starfleet patch cronjob beacon -p ''{"spec":{"suspend":true}}''`'
+    explanation: That pauses the schedule.
+  - id: c
+    text: '`kubectl -n starfleet rollout restart cronjob/beacon`'
+    explanation: CronJobs do not support rollout restart.
+  - id: d
+    text: '`kubectl -n starfleet scale cronjob beacon --replicas=1`'
+    explanation: A CronJob has no replicas.
+  correct_option: a
+  explanation: '`kubectl create job --from=cronjob/<name>` runs the template once, now.'
+- id: ats167-010-03-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a DaemonSet chooses nodes.
+  source_readings:
+  - sections/section-010/module-30/course-030-daemonsets.md
+  prompt: A cluster has one control plane node and two workers. A DaemonSet without tolerations shows `DESIRED 2`. Why not 3?
+  options:
+  - id: a
+    text: A DaemonSet always skips one node for safety.
+    explanation: It runs on every node it may use.
+  - id: b
+    text: The scheduler ran out of memory.
+    explanation: Then the Pod would be Pending, but DESIRED would still count it.
+  - id: c
+    text: 'The DaemonSet has `replicas: 2`.'
+    explanation: A DaemonSet has no replicas field.
+  - id: d
+    text: The control plane node has a `NoSchedule` taint, and the Pods have no matching toleration.
+    explanation: Correct. A toleration adds the third Pod.
+  correct_option: d
+  explanation: A DaemonSet runs on every node that matches; taints keep it off nodes unless the template tolerates them.

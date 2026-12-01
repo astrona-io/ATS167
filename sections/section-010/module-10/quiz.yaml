@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats167-010-01
+course_id: ATS167
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Pods
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats167-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare a Podman pod with a Kubernetes Pod.
+  source_readings:
+  - sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  prompt: What does a Kubernetes Pod add compared with a Podman pod on your own machine?
+  options:
+  - id: a
+    text: A Pod can hold more than one container.
+    explanation: A Podman pod can hold several containers too.
+  - id: b
+    text: The scheduler picks a node for it, and the kubelet on that node starts its containers.
+    explanation: Correct. You hand the Pod to the API server; Kubernetes decides where it runs.
+  - id: c
+    text: The containers of a Pod each get their own IP address.
+    explanation: The containers of a Pod share one IP address, as in a Podman pod.
+  - id: d
+    text: A Pod needs no container image.
+    explanation: Every container in a Pod runs from an image.
+  correct_option: b
+  explanation: 'Both group containers that share a network. Kubernetes adds the cluster: the API server stores the Pod, the scheduler places it and the kubelet runs it.'
+- id: ats167-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find the node that runs a Pod.
+  source_readings:
+  - sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  prompt: Which command shows the node and the IP address of the Pod `bridge`?
+  options:
+  - id: a
+    text: '`kubectl -n starfleet get pod bridge -o wide`'
+    explanation: Correct. The wide output adds the IP and NODE columns.
+  - id: b
+    text: '`kubectl -n starfleet logs bridge`'
+    explanation: Logs show what the container printed.
+  - id: c
+    text: '`kubectl get nodes`'
+    explanation: That lists nodes, not which Pod runs where.
+  - id: d
+    text: '`kubectl -n starfleet get pod bridge`'
+    explanation: The short output has no IP or NODE column.
+  correct_option: a
+  explanation: '`-o wide` adds the Pod IP and the node to the table.'
+- id: ats167-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain why a running Pod cannot gain a container.
+  source_readings:
+  - sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  prompt: You add a second container to the manifest of a running Pod and run `kubectl apply`. What happens?
+  options:
+  - id: a
+    text: The kubelet starts the new container next to the old one.
+    explanation: The API server rejects the change before it reaches the kubelet.
+  - id: b
+    text: Kubernetes replaces the Pod with a new one automatically.
+    explanation: A bare Pod has no controller that replaces it.
+  - id: c
+    text: The API server rejects the change, because Pod updates may not add or remove containers.
+    explanation: Correct. Delete the Pod and create it again.
+  - id: d
+    text: The Pod restarts with only the new container.
+    explanation: Nothing changes; the update is refused.
+  correct_option: c
+  explanation: Most of a Pod spec is immutable. To add a container, delete the Pod and create it from the changed manifest.
+- id: ats167-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the Pod phases.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  prompt: 'A busybox Pod with `restartPolicy: Never` prints a line and exits with code 0. Which phase does the Pod reach?'
+  options:
+  - id: a
+    text: Running
+    explanation: The container has stopped, so the Pod no longer runs.
+  - id: b
+    text: Failed
+    explanation: Failed needs a container that exits with an error.
+  - id: c
+    text: Pending
+    explanation: The Pod already ran on a node.
+  - id: d
+    text: Succeeded
+    explanation: Correct. `kubectl get pods` shows the status Completed.
+  correct_option: d
+  explanation: When every container exits with code 0 and will not restart, the Pod is Succeeded; kubectl shows it as Completed.
+- id: ats167-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find why a Pod stays Pending.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  prompt: 'A Pod stays Pending. Its events show `FailedScheduling ... 0/2 nodes are available: ... didn''t match Pod''s node affinity/selector`. What is the cause?'
+  options:
+  - id: a
+    text: The image cannot be pulled.
+    explanation: An image problem shows as ErrImagePull or ImagePullBackOff, after the Pod has a node.
+  - id: b
+    text: No node has the labels that the Pod's nodeSelector asks for.
+    explanation: Correct. The scheduler finds no node that matches, so the Pod waits.
+  - id: c
+    text: The container exits with an error.
+    explanation: A container that never started cannot exit.
+  - id: d
+    text: The namespace does not exist.
+    explanation: The API server would refuse to create the Pod at all.
+  correct_option: b
+  explanation: Pending with FailedScheduling means the scheduler found no fitting node. Read the message in `kubectl describe pod`.
+- id: ats167-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the restart policy of a Pod.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  prompt: A container in a Pod with the default restart policy exits with an error. What does the kubelet do?
+  options:
+  - id: a
+    text: It restarts the container, and the Pod stays in Running.
+    explanation: 'Correct. The default is `restartPolicy: Always`.'
+  - id: b
+    text: It marks the Pod Failed and stops.
+    explanation: 'That happens with `restartPolicy: Never`.'
+  - id: c
+    text: It moves the Pod to another node.
+    explanation: The kubelet restarts containers on its own node; it never moves a Pod.
+  - id: d
+    text: It deletes the Pod.
+    explanation: The Pod stays; only the container restarts.
+  correct_option: a
+  explanation: 'With `restartPolicy: Always`, the kubelet restarts a stopped container again and again, with a growing delay.'
+- id: ats167-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how containers of one Pod talk to each other.
+  source_readings:
+  - sections/section-010/module-10/course-030-multi-container-pods.md
+  prompt: The Pod `shuttle` runs `web` (nginx on port 80) and `relay`. Which address does `relay` use to reach nginx?
+  options:
+  - id: a
+    text: '`http://shuttle:80/`'
+    explanation: No Service named shuttle exists, so the name does not resolve.
+  - id: b
+    text: '`http://web:80/`'
+    explanation: Container names are not DNS names.
+  - id: c
+    text: '`http://localhost:80/`'
+    explanation: Correct. All containers of a Pod share one network namespace.
+  - id: d
+    text: The IP of the node.
+    explanation: nginx listens inside the Pod, not on the node.
+  correct_option: c
+  explanation: Containers in one Pod share the network namespace, so they reach each other on localhost.
+- id: ats167-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the logs of one container in a multi-container Pod.
+  source_readings:
+  - sections/section-010/module-10/course-030-multi-container-pods.md
+  prompt: The Pod `shuttle` has the containers `web` and `relay`. How do you read only the logs of `relay`?
+  options:
+  - id: a
+    text: '`kubectl -n starfleet logs shuttle relay`'
+    explanation: The second argument is not the container name; use `-c`.
+  - id: b
+    text: '`kubectl -n starfleet logs relay`'
+    explanation: That looks for a Pod named relay.
+  - id: c
+    text: '`kubectl -n starfleet exec shuttle -- logs relay`'
+    explanation: There is no logs command inside the container.
+  - id: d
+    text: '`kubectl -n starfleet logs shuttle -c relay`'
+    explanation: Correct. `-c` picks the container.
+  correct_option: d
+  explanation: For a Pod with several containers, `-c <container>` selects the container for `logs` and `exec`.

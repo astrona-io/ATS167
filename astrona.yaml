@@ -1,0 +1,235 @@
+# Course manifest for ATS167 - Kubernetes Fundamentals: Workloads (ATP031).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to the official Kubernetes documentation.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS167
+  title: 'Kubernetes Fundamentals: Workloads'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Workloads, the fourth domain of Kubernetes
+    Fundamentals: Pods, Deployments with rollouts and rollbacks, Jobs, CronJobs and DaemonSets, and
+    the health checks and resources that keep workloads running.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Workloads
+  description: Pods, Deployments with rollouts and rollbacks, Jobs, CronJobs and DaemonSets, probes,
+    requests and limits, and a first look at StatefulSets.
+  status: alpha
+  content:
+  - type: reading
+    title: Workloads
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Pods
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: From Podman Pods To Kubernetes Pods
+    path: sections/section-010/module-10/course-010-from-podman-pods-to-kubernetes-pods.md
+  - type: reading
+    title: The Pod Lifecycle
+    path: sections/section-010/module-10/course-020-the-pod-lifecycle.md
+  - type: reading
+    title: Multi-Container Pods
+    path: sections/section-010/module-10/course-030-multi-container-pods.md
+  - type: reading
+    title: Run A Two-Container Pod — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Run A Two-Container Pod
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: pods
+    task_kind: build
+    learning_goals:
+    - Run a Pod with two containers that share one network namespace, and show that one container
+      reaches the other over localhost.
+    tags:
+    - kubernetes
+    - pod
+    - multi-container
+    - localhost
+    resources:
+    - name: Pods
+      url: https://kubernetes.io/docs/concepts/workloads/pods/
+    - name: Pod Lifecycle
+      url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  - type: reading
+    title: Run A Two-Container Pod — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Pods'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Deployments, Rollouts And Rollbacks
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Scaling And ReplicaSets
+    path: sections/section-010/module-20/course-010-scaling-and-replicasets.md
+  - type: reading
+    title: Rolling Updates
+    path: sections/section-010/module-20/course-020-rolling-updates.md
+  - type: reading
+    title: Rollout History And Rollback
+    path: sections/section-010/module-20/course-030-rollout-history-and-rollback.md
+  - type: reading
+    title: Roll Out A New Version And Roll Back — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Roll Out A New Version And Roll Back
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: deployments
+    task_kind: build
+    learning_goals:
+    - Scale a Deployment, roll out a new image version and roll back to the previous revision.
+    tags:
+    - kubernetes
+    - deployment
+    - rolling-update
+    - rollback
+    resources:
+    - name: Deployments
+      url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    - name: kubectl rollout
+      url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/
+  - type: reading
+    title: Roll Out A New Version And Roll Back — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Deployments, Rollouts And Rollbacks'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Jobs, CronJobs And DaemonSets
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Jobs
+    path: sections/section-010/module-30/course-010-jobs.md
+  - type: reading
+    title: CronJobs
+    path: sections/section-010/module-30/course-020-cronjobs.md
+  - type: reading
+    title: Schedule A CronJob And Check Its Runs — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Schedule A CronJob And Check Its Runs
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: cronjobs
+    task_kind: build
+    learning_goals:
+    - Change the schedule of a CronJob, wait for a scheduled run and record the Job it created.
+    tags:
+    - kubernetes
+    - cronjob
+    - job
+    - schedule
+    resources:
+    - name: CronJob
+      url: https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
+    - name: Jobs
+      url: https://kubernetes.io/docs/concepts/workloads/controllers/job/
+  - type: reading
+    title: Schedule A CronJob And Check Its Runs — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: DaemonSets
+    path: sections/section-010/module-30/course-030-daemonsets.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Jobs, CronJobs And DaemonSets'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Health Checks And Resources
+    path: sections/section-010/module-40/course-000.md
+  - type: reading
+    title: Liveness And Readiness Probes
+    path: sections/section-010/module-40/course-010-liveness-and-readiness-probes.md
+  - type: reading
+    title: Requests And Limits
+    path: sections/section-010/module-40/course-020-requests-and-limits.md
+  - type: reading
+    title: CrashLoopBackOff
+    path: sections/section-010/module-40/course-030-crashloopbackoff.md
+  - type: reading
+    title: Fix A Pod Stuck In CrashLoopBackOff — Task
+    path: sections/section-010/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Fix A Pod Stuck In CrashLoopBackOff
+    path: sections/section-010/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: troubleshooting
+    task_kind: troubleshooting
+    learning_goals:
+    - Find why the Pods of a Deployment are in CrashLoopBackOff, fix the command and the readiness
+      probe, and roll out a healthy template.
+    tags:
+    - kubernetes
+    - crashloopbackoff
+    - readiness-probe
+    - troubleshooting
+    resources:
+    - name: Configure Liveness, Readiness and Startup Probes
+      url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+    - name: Debug Running Pods
+      url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  - type: reading
+    title: Fix A Pod Stuck In CrashLoopBackOff — Solution
+    path: sections/section-010/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: A First Look At StatefulSets
+    path: sections/section-010/module-40/course-040-a-first-look-at-statefulsets.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-40/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Health Checks And Resources'
+    path: sections/section-010/module-40/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 25
+    pass_score: 70

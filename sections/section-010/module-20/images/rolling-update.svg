@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">A rolling update with 5 replicas</title>
+  <desc id="desc">Each row is one step of the rollout. The old ReplicaSet with nginx 1.30.8 shrinks from 5 Pods to 0 while the new ReplicaSet with nginx 1.31.10 grows from 0 to 5. maxSurge 25 percent allows up to 2 extra Pods; maxUnavailable 25 percent keeps at least 4 Pods serving.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<text class="strong" x="110" y="45">old ReplicaSet (1.30.8)</text>
+  <text class="good" x="330" y="45">new ReplicaSet (1.31.10)</text>
+  <text class="code" x="30" y="88">step 1</text><rect class="box" x="110" y="70" width="26" height="26" rx="5"/><rect class="box" x="144" y="70" width="26" height="26" rx="5"/><rect class="box" x="178" y="70" width="26" height="26" rx="5"/><rect class="box" x="212" y="70" width="26" height="26" rx="5"/><rect class="box" x="246" y="70" width="26" height="26" rx="5"/><rect class="frame" x="330" y="70" width="26" height="26" rx="5"/><rect class="frame" x="364" y="70" width="26" height="26" rx="5"/><rect class="frame" x="398" y="70" width="26" height="26" rx="5"/><rect class="frame" x="432" y="70" width="26" height="26" rx="5"/><rect class="frame" x="466" y="70" width="26" height="26" rx="5"/><text class="label" x="530" y="88">start</text><text class="code" x="30" y="130">step 2</text><rect class="box" x="110" y="112" width="26" height="26" rx="5"/><rect class="box" x="144" y="112" width="26" height="26" rx="5"/><rect class="box" x="178" y="112" width="26" height="26" rx="5"/><rect class="box" x="212" y="112" width="26" height="26" rx="5"/><rect class="frame" x="246" y="112" width="26" height="26" rx="5"/><rect class="ok" x="330" y="112" width="26" height="26" rx="5"/><rect class="ok" x="364" y="112" width="26" height="26" rx="5"/><rect class="frame" x="398" y="112" width="26" height="26" rx="5"/><rect class="frame" x="432" y="112" width="26" height="26" rx="5"/><rect class="frame" x="466" y="112" width="26" height="26" rx="5"/><text class="label" x="530" y="130">surge +2, one old down</text><text class="code" x="30" y="172">step 3</text><rect class="box" x="110" y="154" width="26" height="26" rx="5"/><rect class="box" x="144" y="154" width="26" height="26" rx="5"/><rect class="box" x="178" y="154" width="26" height="26" rx="5"/><rect class="frame" x="212" y="154" width="26" height="26" rx="5"/><rect class="frame" x="246" y="154" width="26" height="26" rx="5"/><rect class="ok" x="330" y="154" width="26" height="26" rx="5"/><rect class="ok" x="364" y="154" width="26" height="26" rx="5"/><rect class="ok" x="398" y="154" width="26" height="26" rx="5"/><rect class="frame" x="432" y="154" width="26" height="26" rx="5"/><rect class="frame" x="466" y="154" width="26" height="26" rx="5"/><text class="label" x="530" y="172"></text><text class="code" x="30" y="214">step 4</text><rect class="box" x="110" y="196" width="26" height="26" rx="5"/><rect class="frame" x="144" y="196" width="26" height="26" rx="5"/><rect class="frame" x="178" y="196" width="26" height="26" rx="5"/><rect class="frame" x="212" y="196" width="26" height="26" rx="5"/><rect class="frame" x="246" y="196" width="26" height="26" rx="5"/><rect class="ok" x="330" y="196" width="26" height="26" rx="5"/><rect class="ok" x="364" y="196" width="26" height="26" rx="5"/><rect class="ok" x="398" y="196" width="26" height="26" rx="5"/><rect class="ok" x="432" y="196" width="26" height="26" rx="5"/><rect class="ok" x="466" y="196" width="26" height="26" rx="5"/><text class="label" x="530" y="214"></text><text class="code" x="30" y="256">step 5</text><rect class="frame" x="110" y="238" width="26" height="26" rx="5"/><rect class="frame" x="144" y="238" width="26" height="26" rx="5"/><rect class="frame" x="178" y="238" width="26" height="26" rx="5"/><rect class="frame" x="212" y="238" width="26" height="26" rx="5"/><rect class="frame" x="246" y="238" width="26" height="26" rx="5"/><rect class="ok" x="330" y="238" width="26" height="26" rx="5"/><rect class="ok" x="364" y="238" width="26" height="26" rx="5"/><rect class="ok" x="398" y="238" width="26" height="26" rx="5"/><rect class="ok" x="432" y="238" width="26" height="26" rx="5"/><rect class="ok" x="466" y="238" width="26" height="26" rx="5"/><text class="label" x="530" y="256">done</text>
+  <text class="label" x="30" y="300">maxSurge 25% = up to 7 Pods at once; maxUnavailable 25% = at least 4 serve</text>
+</svg>
