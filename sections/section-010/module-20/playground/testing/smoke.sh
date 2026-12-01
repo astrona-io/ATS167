@@ -6,6 +6,8 @@ if [[ "$(kubectl config current-context)" != "$context" ]]; then
   exit 1
 fi
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+# grep -q quits at the first match; with pipefail that can kill the writer (SIGPIPE).
+has() { grep "$@" >/dev/null; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cat > "$work/bridge.yaml" <<'YAML'
@@ -41,6 +43,6 @@ kubectl -n starfleet rollout undo deployment/bridge
 kubectl -n starfleet rollout status deployment/bridge --timeout=180s
 image=$(kubectl -n starfleet get deployment bridge -o jsonpath='{.spec.template.spec.containers[0].image}')
 test "$image" = 'docker.io/library/nginx:1.30.8-alpine' || fail "image after undo is $image"
-kubectl -n starfleet rollout history deployment/bridge | grep -q '^3 ' || fail 'revision 3 after undo'
+kubectl -n starfleet rollout history deployment/bridge | has '^3 ' || fail 'revision 3 after undo'
 kubectl -n starfleet delete deployment bridge
 echo 'PASS: smoke'

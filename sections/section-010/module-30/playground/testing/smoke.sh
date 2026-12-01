@@ -6,6 +6,8 @@ if [[ "$(kubectl config current-context)" != "$context" ]]; then
   exit 1
 fi
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
+# grep -q quits at the first match; with pipefail that can kill the writer (SIGPIPE).
+has() { grep "$@" >/dev/null; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cat > "$work/survey.yaml" <<'YAML'
@@ -48,7 +50,7 @@ YAML
 kubectl apply -f "$work/beacon.yaml"
 kubectl -n starfleet create job beacon-manual --from=cronjob/beacon
 kubectl -n starfleet wait --for=condition=Complete job/beacon-manual --timeout=120s
-kubectl -n starfleet logs job/beacon-manual | grep -q 'beacon signal sent' || fail 'manual CronJob run'
+kubectl -n starfleet logs job/beacon-manual | has 'beacon signal sent' || fail 'manual CronJob run'
 cat > "$work/sentry.yaml" <<'YAML'
 apiVersion: apps/v1
 kind: DaemonSet
